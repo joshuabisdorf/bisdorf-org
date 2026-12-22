@@ -128,7 +128,7 @@ override its path and alt text. See
 
 - **src/layouts/BaseLayout.astro** owns shared metadata, layouts, and initial theme selection.
 - **src/components/Navbar.astro** manages navigation and persisted light/dark theme choice.
-- **src/pages/sitemap.xml.ts** indexes **/pages/sitemap.xml** for main pages and **/projects/sitemap.xml** for SQL-backed project details.
+- **src/pages/sitemap.xml.ts** indexes **/sitemap-pages.xml** for main pages and **/projects/sitemap.xml** for SQL-backed project details.
 - **public/\_headers** defines Cloudflare Pages response security headers, including Content
   Security Policy, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, and
   X-Frame-Options.
