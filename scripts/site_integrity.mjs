@@ -86,7 +86,7 @@ function main() {
   const sitemapUrls = new Set();
   if (!index.includes('<sitemapindex ') || children.length !== 2)
     errors.push('invalid sitemap index');
-  for (const child of ['pages/sitemap.xml', 'projects/sitemap.xml']) {
+  for (const child of ['sitemap-pages.xml', 'projects/sitemap.xml']) {
     if (!children.includes(`${site}/${child}`) || !existsSync(join(DIST, child))) {
       errors.push(`missing sitemap: ${child}`);
       continue;
@@ -94,9 +94,12 @@ function main() {
     const xml = readFileSync(join(DIST, child), 'utf8');
     const urls = readLocations(xml);
     if (!xml.includes('<urlset ') || !urls.length) errors.push(`invalid sitemap: ${child}`);
+    const scope = new URL('.', `${site}/${child}`).pathname;
     for (const url of urls) {
       if (!url.startsWith(`${site}/`) || !resolves(new URL(url).pathname)) {
         errors.push(`unresolved sitemap URL: ${url}`);
+      } else if (!new URL(url).pathname.startsWith(scope)) {
+        errors.push(`sitemap URL outside ${scope}: ${url}`);
       }
       if (sitemapUrls.has(url)) errors.push(`duplicate sitemap URL: ${url}`);
       sitemapUrls.add(url);
